@@ -156,12 +156,18 @@
         </label>
         <label>
           <span>공간 유형</span>
-          <select name="space">
-            <option>아파트 · 주택</option>
-            <option>상가 · 매장</option>
-            <option>오피스</option>
-            <option>부분 시공</option>
+          <select name="space" required>
+            <option value="" disabled selected>공간 유형을 선택해주세요</option>
+            <option>사무실</option>
+            <option>헬스장</option>
+            <option>주거공간</option>
+            <option>외 상업공간</option>
+            <option>기타(직접입력)</option>
           </select>
+        </label>
+        <label data-custom-space hidden>
+          <span>공간 유형 직접입력</span>
+          <input type="text" placeholder="공간 유형을 입력해주세요" maxlength="100" disabled>
         </label>
         <label>
           <span>문의 내용</span>
@@ -188,6 +194,6 @@
     </figure>
   </div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=space-types"></script>
 </body>
 </html>

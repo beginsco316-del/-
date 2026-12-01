@@ -215,11 +215,38 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+const spaceSelect = contactForm.elements.namedItem("space");
+const customSpaceLabel = contactForm.querySelector("[data-custom-space]");
+const customSpace = customSpaceLabel.querySelector("input");
+
+function syncCustomSpace() {
+  const selected = spaceSelect.value === "기타(직접입력)";
+  customSpaceLabel.hidden = !selected;
+  customSpace.disabled = !selected;
+  customSpace.required = selected;
+  customSpace.setCustomValidity("");
+}
+
+spaceSelect.addEventListener("change", syncCustomSpace);
+customSpace.addEventListener("input", () => customSpace.setCustomValidity(""));
+syncCustomSpace();
+
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = contactForm.querySelector('button[type="submit"]');
   const status = contactForm.querySelector('[role="status"]');
   if (button.disabled) return;
+
+  const data = new FormData(contactForm);
+  if (!customSpace.disabled) {
+    const value = customSpace.value.trim();
+    if (!value) {
+      customSpace.setCustomValidity("공간 유형을 입력해주세요.");
+      customSpace.reportValidity();
+      return;
+    }
+    data.set("space", value);
+  }
 
   button.disabled = true;
   button.textContent = "문의 보내는 중…";
@@ -229,10 +256,11 @@ contactForm.addEventListener("submit", async (event) => {
     const response = await fetch(contactForm.action, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(contactForm)),
+      body: new URLSearchParams(data),
     });
     if (!response.ok) throw new Error(`Contact submission failed: ${response.status}`);
     contactForm.reset();
+    syncCustomSpace();
     status.textContent = "문의가 접수되었습니다.";
   } catch {
     status.textContent = "문의를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.";

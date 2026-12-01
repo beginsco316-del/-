@@ -615,6 +615,10 @@ p {
   width: min(520px, 100%);
 }
 
+.contact-form label[hidden] {
+  display: none;
+}
+
 .contact-form label {
   display: grid;
   gap: 8px;
