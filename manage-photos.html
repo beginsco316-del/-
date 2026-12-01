@@ -24,6 +24,8 @@
     .import-button { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .import-button input { max-width: 100%; }
     .admin-list { display: grid; gap: 14px; }
+    .inquiry-card { padding: 16px; border: 1px solid #deded8; border-radius: 8px; background: #fff; overflow-wrap: anywhere; }
+    .inquiry-message { white-space: pre-wrap; margin-top: 10px; }
     .editor-card {
       display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 16px;
       background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(22, 23, 19, 0.1); border-radius: 8px;
@@ -81,8 +83,7 @@
       <div class="admin-toolbar">
         <div>
           <p class="section-kicker">Content Editor</p>
-          <h1>포토 / 프로젝트 수정</h1>
-          <p>사진을 교체하거나 삭제한 뒤 홈페이지에 저장을 누르세요.</p>
+          <h1>홈페이지 관리자</h1>
         </div>
         <a class="admin-home-link" href="/">사이트 보기</a>
       </div>
@@ -90,8 +91,10 @@
       <div class="admin-tabs" role="tablist" aria-label="편집 대상">
         <button class="is-active" type="button" data-tab="photos">Photo</button>
         <button type="button" data-tab="projects">Project</button>
+        <button type="button" data-tab="inquiries">문의 내역</button>
       </div>
 
+      <div data-photo-editor>
       <div class="admin-actions">
         <button type="button" data-add>사진 추가</button>
         <input type="file" data-new-photo hidden>
@@ -101,6 +104,18 @@
 
       <p>순서 변경 손잡이를 끌어서 놓거나 위로·아래로 버튼을 누르세요.</p>
       <div class="admin-list" data-list></div>
+      </div>
+
+      <section data-inquiry-panel hidden>
+        <div class="admin-actions">
+          <button type="button" data-inquiry-refresh>새로고침</button>
+          <button type="button" data-inquiry-prev disabled>이전</button>
+          <button type="button" data-inquiry-next disabled>다음</button>
+          <a href="https://app.netlify.com/projects/beginsdesign/forms" target="_blank" rel="noopener noreferrer">Netlify에서 이전 문의 보기</a>
+        </div>
+        <p class="admin-status" role="status" data-inquiry-status></p>
+        <div class="admin-list" data-inquiry-list></div>
+      </section>
     </section>
   </main>
 
@@ -116,6 +131,53 @@
     const error = document.querySelector(".admin-error");
     const list = document.querySelector("[data-list]");
     const status = document.querySelector("[data-status]");
+    const inquiryPanel = document.querySelector("[data-inquiry-panel]");
+    const inquiryList = document.querySelector("[data-inquiry-list]");
+    const inquiryStatus = document.querySelector("[data-inquiry-status]");
+    const inquiryRefresh = document.querySelector("[data-inquiry-refresh]");
+    const inquiryPrev = document.querySelector("[data-inquiry-prev]");
+    const inquiryNext = document.querySelector("[data-inquiry-next]");
+    const inquiryDate = new Intl.DateTimeFormat("ko-KR", {
+      dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Seoul"
+    });
+    let inquiryPage = 1;
+
+    function inquiryCard(entry) {
+      const card = document.createElement("article");
+      card.className = "inquiry-card";
+      const name = document.createElement("h2");
+      name.textContent = entry.name || "이름 없음";
+      const details = document.createElement("p");
+      details.textContent = [inquiryDate.format(new Date(entry.createdAt)), entry.phone, entry.space].join(" · ");
+      const message = document.createElement("p");
+      message.className = "inquiry-message";
+      message.textContent = entry.message;
+      card.append(name, details, message);
+      return card;
+    }
+
+    async function loadInquiries(page) {
+      if (inquiryRefresh.disabled) return;
+      inquiryRefresh.disabled = inquiryPrev.disabled = inquiryNext.disabled = true;
+      inquiryList.replaceChildren();
+      inquiryStatus.textContent = "문의를 불러오는 중입니다…";
+      try {
+        const { entries, hasMore } = await publisher.inquiries(page);
+        inquiryList.replaceChildren(...entries.map(inquiryCard));
+        inquiryPage = page;
+        inquiryStatus.textContent = entries.length ? `${page}페이지` : "표시할 문의가 없습니다.";
+        inquiryPrev.disabled = page === 1;
+        inquiryNext.disabled = !hasMore;
+      } catch (failure) {
+        inquiryStatus.textContent = failure.message || "문의를 불러오지 못했습니다.";
+      } finally {
+        inquiryRefresh.disabled = false;
+      }
+    }
+
+    inquiryRefresh.addEventListener("click", () => loadInquiries(1));
+    inquiryPrev.addEventListener("click", () => loadInquiries(inquiryPage - 1));
+    inquiryNext.addEventListener("click", () => loadInquiries(inquiryPage + 1));
 
     const normalizePath = (path) => {
       if (!path) return "";
@@ -130,6 +192,10 @@
       document.querySelectorAll("[data-tab]").forEach((button) => {
         button.classList.toggle("is-active", button.dataset.tab === state.tab);
       });
+      const showInquiries = state.tab === "inquiries";
+      inquiryPanel.hidden = !showInquiries;
+      document.querySelector("[data-photo-editor]").hidden = showInquiries;
+      if (showInquiries) return;
       document.querySelector("[data-add]").textContent = state.tab === "photos" ? "사진 추가" : "프로젝트 추가";
       const items = state.content[state.tab];
       list.replaceChildren(...items.map(createEditorCard));
@@ -395,6 +461,7 @@
       tab.addEventListener("click", () => {
         state.tab = tab.dataset.tab;
         render();
+        if (state.tab === "inquiries") loadInquiries(1);
       });
     });
 

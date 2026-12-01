@@ -24,7 +24,7 @@ function validImage(item) {
   return Boolean(image) && !/^[\\/]{2}|[:\\\x00-\x1f]/.test(image);
 }
 
-export function createHandler(storeForRequest, passwordForRequest) {
+export function createHandler(storeForRequest, passwordForRequest, inquiriesForRequest) {
   return async function handler(request) {
     try {
       const path = new URL(request.url).pathname;
@@ -59,6 +59,17 @@ export function createHandler(storeForRequest, passwordForRequest) {
       }
 
       if (path === "/api/photo-login" && method === "POST") return json({ signedIn: true });
+      if (path === "/api/contact-inquiries" && method === "GET") {
+        const page = Number(new URL(request.url).searchParams.get("page") ?? "1");
+        if (!Number.isSafeInteger(page) || page < 1) return refused("페이지 번호를 확인해주세요.", 400);
+        const inquiries = inquiriesForRequest();
+        const { blobs } = await inquiries.list();
+        const keys = blobs.map(({ key }) => key).sort().reverse();
+        const start = (page - 1) * 25;
+        const entries = await Promise.all(keys.slice(start, start + 25).map((key) =>
+          inquiries.get(key, { type: "json" })));
+        return json({ entries: entries.filter(Boolean), hasMore: keys.length > start + 25 });
+      }
 
       if (match && method === "PUT") {
         const bytes = Buffer.from(await request.arrayBuffer());
@@ -102,8 +113,9 @@ export function createHandler(storeForRequest, passwordForRequest) {
 
 export default createHandler(
   () => getStore({ name: "homepage-photos", consistency: "strong" }),
-  () => process.env.PHOTO_ADMIN_PASSWORD
+  () => process.env.PHOTO_ADMIN_PASSWORD,
+  () => getStore({ name: "contact-inquiries", consistency: "strong" })
 );
 export const config = {
-  path: ["/api/photo-login", "/api/photo-content", "/managed-photos/:id"]
+  path: ["/api/photo-login", "/api/photo-content", "/api/contact-inquiries", "/managed-photos/:id"]
 };

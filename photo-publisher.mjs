@@ -17,6 +17,9 @@ export function createPublisher(password) {
   }
 
   return {
+    inquiries(page) {
+      return api("/api/contact-inquiries?page=" + page);
+    },
     async load() {
       await api("/api/photo-login", { method: "POST" });
       const result = await api(endpoint);
