@@ -215,16 +215,32 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-contactForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = contactForm.querySelector("button");
-  button.textContent = "문의가 접수되었습니다";
+  const button = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('[role="status"]');
+  if (button.disabled) return;
+
   button.disabled = true;
-  window.setTimeout(() => {
+  button.textContent = "문의 보내는 중…";
+  status.hidden = true;
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(contactForm)),
+    });
+    if (!response.ok) throw new Error(`Contact submission failed: ${response.status}`);
+    contactForm.reset();
+    status.textContent = "문의가 접수되었습니다.";
+  } catch {
+    status.textContent = "문의를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.";
+  } finally {
+    status.hidden = false;
     button.textContent = "문의하기";
     button.disabled = false;
-    contactForm.reset();
-  }, 2200);
+  }
 });
 
 loadSiteContent();

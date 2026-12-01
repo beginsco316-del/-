@@ -144,14 +144,15 @@
           <li>이메일 _ begins009@gmail.com</li>
         </ul>
       </div>
-      <form class="contact-form">
+      <form class="contact-form" name="contact" method="POST" action="/" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact">
         <label>
           <span>이름</span>
-          <input type="text" name="name" placeholder="이름을 입력해주세요">
+          <input type="text" name="name" placeholder="이름을 입력해주세요" required>
         </label>
         <label>
           <span>연락처</span>
-          <input type="tel" name="phone" placeholder="010-0000-0000">
+          <input type="tel" name="phone" placeholder="010-0000-0000" required>
         </label>
         <label>
           <span>공간 유형</span>
@@ -164,9 +165,10 @@
         </label>
         <label>
           <span>문의 내용</span>
-          <textarea name="message" rows="4" placeholder="위치, 평수, 희망 일정, 예산 범위를 알려주세요."></textarea>
+          <textarea name="message" rows="4" placeholder="위치, 평수, 희망 일정, 예산 범위를 알려주세요." required></textarea>
         </label>
         <button type="submit">문의하기</button>
+        <p role="status" hidden></p>
       </form>
     </section>
   </main>
