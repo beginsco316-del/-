@@ -16,14 +16,14 @@ The site uses Cloudflare Pages Functions, D1, and the existing KV namespace for 
    - Secret `RESEND_API_KEY`: Resend API key.
    - Variable `RESEND_FROM`: verified sender, for example `BEGIN.S DESIGN <문의@beginsdesign.co.kr>`.
 
-5. Redeploy the Pages project. Keep the existing D1/R2 data bindings when deploying so saved photos and inquiries stay available.
+5. Redeploy the Pages project. Keep the existing D1/KV data bindings when deploying so saved photos and inquiries stay available.
 
 ## Behavior
 
 - `POST /api/contact` stores each inquiry in D1 and sends one notification through Resend to `begins009@gmail.com` and `begins_@naver.com`.
 - The form reports when the inquiry was saved but email delivery is not configured or the provider rejects it. Admins can still see saved entries at the `문의 내역` tab.
 - `GET /api/contact-inquiries` requires the photo admin password and returns 25 entries per page.
-- The admin photo API writes image bytes to R2 and, on each homepage save, commits `data/site-content.json` plus every referenced managed photo to the configured GitHub branch. The GitHub token is held only as a Cloudflare secret.
+- The admin photo API writes image bytes to KV and, on each homepage save, commits `data/site-content.json` plus every referenced managed photo to the configured GitHub branch. The GitHub token is held only as a Cloudflare secret.
 
 ## Email setup notes
 
@@ -32,3 +32,4 @@ Create a Resend account and verify a sender domain before adding `RESEND_API_KEY
 ## GitHub setup notes
 
 Create a fine-grained token restricted to this repository with Contents: Read and write. Store it as the Cloudflare secret `GITHUB_TOKEN`; do not place it in the website source, browser code, or GitHub repository. Each admin save creates a GitHub commit and triggers any repository-connected deployment.
+
