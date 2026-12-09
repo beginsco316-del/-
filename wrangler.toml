@@ -6,3 +6,12 @@ pages_build_output_dir = "./public"
 GITHUB_REPOSITORY = "beginsco316-del/-"
 GITHUB_BRANCH = "main"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "beginsdesign-site"
+database_id = "5f5923df-95ca-4bb3-8d1b-a80f988764df"
+
+[[kv_namespaces]]
+binding = "PHOTOS"
+id = "f223563a8211428ea89ed879d18f91e1"
+
