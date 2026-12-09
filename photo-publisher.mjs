@@ -41,6 +41,7 @@ export function createPublisher(password) {
         body: JSON.stringify({ content, revision })
       });
       revision = saved.revision;
+      return saved;
     }
   };
 }

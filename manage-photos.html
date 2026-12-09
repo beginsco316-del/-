@@ -501,10 +501,16 @@
       controls.forEach((control) => { control.disabled = true; });
       setStatus("홈페이지에 저장하고 있습니다…");
       try {
-        await publisher.publish(state.content, files);
+        const saved = await publisher.publish(state.content, files);
         for (const { preview } of uploads.values()) URL.revokeObjectURL(preview);
         uploads.clear();
-        setStatus("홈페이지와 GitHub에 저장했습니다.");
+        if (saved.githubSaved === false) {
+          setStatus(saved.githubStatus === "auth_failed"
+            ? "홈페이지에는 저장했습니다. GitHub 인증 오류로 백업은 실패했습니다."
+            : "홈페이지에는 저장했습니다. GitHub 백업은 실패했습니다.");
+        } else {
+          setStatus("홈페이지와 GitHub에 저장했습니다.");
+        }
         render();
       } catch (failure) {
         setStatus(failure.message);
