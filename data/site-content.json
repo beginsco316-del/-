@@ -43,19 +43,19 @@
       "blackAndWhite": false
     },
     {
-      "title": "HANGIL",
+      "title": "OFFICE",
       "image": "/project-assets/KakaoTalk_20250725_151858527_27.jpg",
       "alt": "?쒓만?듭슫 ?ㅽ뵾???쇱슫吏 ?명뀒由ъ뼱",
       "blackAndWhite": false
     },
     {
-      "title": "HANGIL",
+      "title": "OFFICE",
       "image": "/project-assets/KakaoTalk_20250725_151858527_26.jpg",
       "alt": "?쒓만?듭슫 ?곕??ㅼ? ?좊━ ?뚰떚???명뀒由ъ뼱",
       "blackAndWhite": false
     },
     {
-      "title": "현대적 물류 사무실 복도 인테리어",
+      "title": "OFFICE",
       "image": "/managed-photos/bd729444-83c5-4dba-b87d-9b31bbad588e",
       "alt": "현대적 물류 사무실 복도 인테리어",
       "blackAndWhite": false
@@ -179,6 +179,22 @@
       ]
     },
     {
+      "title": "새 프로젝트",
+      "image": "/managed-photos/d719b9c5-cd92-4155-a535-ad25d1798eb9",
+      "alt": "",
+      "featured": false,
+      "gallery": [
+        {
+          "image": "/managed-photos/5ff3725a-a7e5-43c2-acc8-d244b7d7bb32",
+          "alt": "새 프로젝트"
+        },
+        {
+          "image": "/managed-photos/983e5140-069f-4bed-a49e-9f408159035e",
+          "alt": "새 프로젝트"
+        }
+      ]
+    },
+    {
       "title": "GYM",
       "image": "/project-assets/0L9A3106%20%EB%B3%B5%EC%82%AC.jpg",
       "alt": "GYM interior project",
@@ -199,23 +215,7 @@
       ]
     },
     {
-      "title": "새 프로젝트",
-      "image": "/managed-photos/d719b9c5-cd92-4155-a535-ad25d1798eb9",
-      "alt": "",
-      "featured": false,
-      "gallery": [
-        {
-          "image": "/managed-photos/5ff3725a-a7e5-43c2-acc8-d244b7d7bb32",
-          "alt": "새 프로젝트"
-        },
-        {
-          "image": "/managed-photos/983e5140-069f-4bed-a49e-9f408159035e",
-          "alt": "새 프로젝트"
-        }
-      ]
-    },
-    {
-      "title": "새 프로젝트",
+      "title": "OFFICE",
       "image": "/managed-photos/6d1261d3-bb34-4303-a1a3-073c2c984e5a",
       "alt": "",
       "featured": false,
@@ -231,26 +231,6 @@
         {
           "image": "/managed-photos/c84639f4-9a32-4b9e-9ec0-d2879cb2d880",
           "alt": "새 프로젝트"
-        }
-      ]
-    },
-    {
-      "title": "HOUSE",
-      "image": "/project-assets/0L9A3313.jpg",
-      "alt": "HOUSE interior project",
-      "featured": true,
-      "gallery": [
-        {
-          "image": "/project-assets/0L9A3300.jpg",
-          "alt": "HOUSE interior project"
-        },
-        {
-          "image": "/project-assets/0L9A3283.jpg",
-          "alt": "HOUSE interior project"
-        },
-        {
-          "image": "/project-assets/0L9A3251.jpg",
-          "alt": "HOUSE interior project"
         }
       ]
     },
@@ -275,6 +255,26 @@
         {
           "image": "/project-assets/KakaoTalk_20250725_151858527_13.jpg",
           "alt": "OFFICE interior project"
+        }
+      ]
+    },
+    {
+      "title": "HOUSE",
+      "image": "/project-assets/0L9A3313.jpg",
+      "alt": "HOUSE interior project",
+      "featured": true,
+      "gallery": [
+        {
+          "image": "/project-assets/0L9A3300.jpg",
+          "alt": "HOUSE interior project"
+        },
+        {
+          "image": "/project-assets/0L9A3283.jpg",
+          "alt": "HOUSE interior project"
+        },
+        {
+          "image": "/project-assets/0L9A3251.jpg",
+          "alt": "HOUSE interior project"
         }
       ]
     },
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "title": "새 프로젝트",
+      "title": "GYM",
       "image": "/managed-photos/a7bc8cbf-7048-4897-bf2f-01b2d3cf633a",
       "alt": "",
       "featured": false,
@@ -649,7 +649,7 @@
       ]
     },
     {
-      "title": "새 프로젝트",
+      "title": "POP-UP",
       "image": "/managed-photos/8c0e6cb5-1c2a-4b43-b146-728d249c3f92",
       "alt": "",
       "featured": false,
