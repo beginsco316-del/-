@@ -71,6 +71,30 @@
       "image": "/project-assets/0L9A3313.jpg",
       "alt": "?쇳쁽?숇??쇳듃?덈퉴 二쇰갑怨??섎궔 ?명뀒由ъ뼱",
       "blackAndWhite": false
+    },
+    {
+      "title": "SHOP",
+      "image": "/project-assets/restored-shop-shinsegae-magok.jpg",
+      "alt": "신세계 마곡점 매장 내부 인테리어",
+      "blackAndWhite": false
+    },
+    {
+      "title": "OFFICE",
+      "image": "/project-assets/restored-office-interior.jpg",
+      "alt": "사무실 내부 인테리어",
+      "blackAndWhite": false
+    },
+    {
+      "title": "PILATES STUDIO",
+      "image": "/project-assets/restored-pilates-studio.jpg",
+      "alt": "필라테스 스튜디오 내부 인테리어",
+      "blackAndWhite": false
+    },
+    {
+      "title": "GYM",
+      "image": "/project-assets/restored-redfit-gym.jpg",
+      "alt": "레드핏 프리미엄 헬스장 내부 인테리어",
+      "blackAndWhite": false
     }
   ],
   "projects": [
