@@ -13,3 +13,4 @@ CREATE TABLE IF NOT EXISTS inquiries (
   created_at TEXT NOT NULL,
   email_sent INTEGER NOT NULL DEFAULT 0
 );
+
