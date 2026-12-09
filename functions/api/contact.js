@@ -47,3 +47,4 @@ export async function onRequestPost({ request, env }) {
     return error("문의를 저장하지 못했습니다. 잠시 후 다시 시도해주세요.", 503);
   }
 }
+
