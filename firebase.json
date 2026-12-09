@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      { "source": "/manage-photos", "destination": "/manage-photos.html" },
+      { "source": "/admin", "destination": "/admin.html" }
+    ]
+  }
+}

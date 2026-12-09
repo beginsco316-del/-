@@ -1,3 +1,5 @@
+const API_BASE_URL = window.BEGINS_API_BASE || window.location.origin;
+const apiUrl = (path) => new URL(path, API_BASE_URL).toString();
 const endpoint = "/api/photo-content";
 
 export function createPublisher(password) {
@@ -6,7 +8,7 @@ export function createPublisher(password) {
   let revision;
 
   async function api(path, options = {}) {
-    const response = await fetch(path, {
+    const response = await fetch(apiUrl(path), {
       ...options,
       cache: "no-store",
       headers: { ...options.headers, Authorization: authorization }

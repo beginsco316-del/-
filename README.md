@@ -1,6 +1,15 @@
-# BEGIN.S DESIGN — Cloudflare Pages
+# BEGIN.S DESIGN — Firebase Hosting + Cloudflare Pages API
 
-The site uses Cloudflare Pages Functions, D1, and the existing KV namespace for managed photos. The contact form no longer submits to Netlify Forms.
+The public static site is prepared for Firebase Hosting so its apex domain can use Mailplug DNS. Cloudflare Pages remains the API host for inquiries, D1 content, and managed photos. The contact form no longer submits to Netlify Forms.
+
+## Firebase Hosting
+
+1. Run `node build-photos.mjs` to create the `public` directory.
+2. Deploy the `public` directory with `firebase.json` to a Firebase Hosting project on the no-cost Spark plan.
+3. Connect GitHub Actions in Firebase Hosting so every push to `main` rebuilds and deploys `public`.
+4. Add `beginsdesign.co.kr` as a custom domain in Firebase and copy its verification and A/AAAA records to Mailplug DNS before changing nameservers.
+
+The frontend calls the existing Pages API at `https://beginsdesign-site.pages.dev`. Its Pages Functions CORS middleware allows only the production domain and the Firebase Hosting default domains.
 
 ## Cloudflare setup
 

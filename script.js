@@ -10,6 +10,8 @@ const lightboxPrev = lightbox.querySelector(".lightbox-prev");
 const lightboxNext = lightbox.querySelector(".lightbox-next");
 const photoFeed = document.querySelector("[data-photo-feed]");
 const projectGrid = document.querySelector("[data-project-grid]");
+const API_BASE_URL = window.BEGINS_API_BASE || window.location.origin;
+const apiUrl = (path) => new URL(path, API_BASE_URL).toString();
 let projectCards = [];
 let lightboxItems = [];
 let lightboxIndex = 0;
@@ -21,6 +23,10 @@ const normalizeAssetPath = (path) => {
 
   if (/^(https?:|data:|\/\/)/.test(path)) {
     return path;
+  }
+
+  if (path.startsWith("/managed-photos/")) {
+    return apiUrl(path);
   }
 
   return path.startsWith("/") ? "." + path : path;
@@ -149,7 +155,7 @@ const bindGalleryClicks = () => {
 
 const loadSiteContent = async () => {
   try {
-    const live = await fetch("/api/photo-content", { cache: "no-store" });
+    const live = await fetch(apiUrl("/api/photo-content"), { cache: "no-store" });
     if (!live.ok && live.status !== 404) throw new Error("Photo storage unavailable");
     const current = live.ok ? (await live.json()).content : null;
     if (current) {
@@ -253,7 +259,7 @@ contactForm.addEventListener("submit", async (event) => {
   status.hidden = true;
 
   try {
-    const response = await fetch(contactForm.action, {
+    const response = await fetch(apiUrl("/api/contact"), {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams(data),

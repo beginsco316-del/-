@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BEGIN.S DESIGN | Admin</title>
   <link rel="stylesheet" href="/styles.css">
+  <script>window.BEGINS_API_BASE = "https://beginsdesign-site.pages.dev";</script>
   <style>
     body.admin-page { background: #f4f3ef; }
     .admin-shell { width: min(1180px, calc(100% - 28px)); place-items: stretch; }
@@ -121,6 +122,8 @@
   <script type="module">
     import { createPublisher } from "/photo-publisher.mjs";
 
+    const API_BASE_URL = window.BEGINS_API_BASE || window.location.origin;
+
     let publisher;
     const uploads = new Map();
     const state = { content: { photos: [], projects: [] }, tab: "photos" };
@@ -182,6 +185,7 @@
       if (!path) return "";
       if (uploads.has(path)) return uploads.get(path).preview;
       if (/^(https?:|data:|\/\/)/.test(path)) return path;
+      if (path.startsWith("/managed-photos/")) return new URL(path, API_BASE_URL).toString();
       return path.startsWith("/") ? ".." + path : "../" + path.replace(/^\.\//, "");
     };
 
