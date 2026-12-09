@@ -111,7 +111,6 @@
           <button type="button" data-inquiry-refresh>새로고침</button>
           <button type="button" data-inquiry-prev disabled>이전</button>
           <button type="button" data-inquiry-next disabled>다음</button>
-          <a href="https://app.netlify.com/projects/beginsdesign/forms" target="_blank" rel="noopener noreferrer">Netlify에서 이전 문의 보기</a>
         </div>
         <p class="admin-status" role="status" data-inquiry-status></p>
         <div class="admin-list" data-inquiry-list></div>
@@ -501,7 +500,7 @@
         await publisher.publish(state.content, files);
         for (const { preview } of uploads.values()) URL.revokeObjectURL(preview);
         uploads.clear();
-        setStatus("저장했습니다. 홈페이지에 반영됐습니다.");
+        setStatus("홈페이지와 GitHub에 저장했습니다.");
         render();
       } catch (failure) {
         setStatus(failure.message);

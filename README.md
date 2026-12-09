@@ -1,9 +1,34 @@
-# BEGIN.S DESIGN Website
+# BEGIN.S DESIGN — Cloudflare Pages
 
-Netlify publishes the main branch. The build bundles the photo API and copies the public website files.
+The site uses Cloudflare Pages Functions, D1, and R2. The contact form no longer submits to Netlify Forms.
 
-## 홈페이지 사진 관리
+## Cloudflare setup
 
-Netlify의 환경 변수에 `PHOTO_ADMIN_PASSWORD`를 등록합니다. 16자 이상의 고유한 비밀번호를 사용하고, Functions 범위와 Production 배포 환경에 적용합니다. 환경 변수를 변경한 뒤 새로 배포합니다.
+1. In the Pages project, keep the build command `node build-photos.mjs` and output directory `public`.
+2. Create a D1 database and an R2 bucket, then add bindings named `DB` and `PHOTOS` to the Pages project for Production (and Preview if desired).
+3. Apply `schema.sql` to the D1 database.
+4. Add these Production variables/secrets in Pages → Settings → Variables and Secrets:
 
-홈페이지의 설정 버튼을 누르고 관리자 비밀번호를 입력합니다. Photo 또는 Project에서 사진을 교체하거나 삭제한 뒤 홈페이지에 저장을 누릅니다. 새 사진과 목록은 Netlify Blobs에 저장되며, 저장을 마치면 홈페이지에 바로 반영됩니다.
+   - Secret `PHOTO_ADMIN_PASSWORD`: existing admin password (at least 16 characters).
+   - Secret `GITHUB_TOKEN`: fine-grained GitHub token with Contents read/write access to the site repository.
+   - Variable `GITHUB_REPOSITORY`: repository as `owner/name`.
+   - Variable `GITHUB_BRANCH`: `main` (or the deployed branch).
+   - Secret `RESEND_API_KEY`: Resend API key.
+   - Variable `RESEND_FROM`: verified sender, for example `BEGIN.S DESIGN <문의@beginsdesign.co.kr>`.
+
+5. Redeploy the Pages project. Keep the existing D1/R2 data bindings when deploying so saved photos and inquiries stay available.
+
+## Behavior
+
+- `POST /api/contact` stores each inquiry in D1 and sends one notification through Resend to `begins009@gmail.com` and `begins_@naver.com`.
+- The form reports when the inquiry was saved but email delivery is not configured or the provider rejects it. Admins can still see saved entries at the `문의 내역` tab.
+- `GET /api/contact-inquiries` requires the photo admin password and returns 25 entries per page.
+- The admin photo API writes image bytes to R2 and, on each homepage save, commits `data/site-content.json` plus every referenced managed photo to the configured GitHub branch. The GitHub token is held only as a Cloudflare secret.
+
+## Email setup notes
+
+Create a Resend account and verify a sender domain before adding `RESEND_API_KEY` and `RESEND_FROM`. Add the sender verification records at the authoritative DNS provider. Preserve existing Mailplug MX records and SPF/DKIM records used by Mailplug email while adding or merging sender records; do not replace mail records with website records.
+
+## GitHub setup notes
+
+Create a fine-grained token restricted to this repository with Contents: Read and write. Store it as the Cloudflare secret `GITHUB_TOKEN`; do not place it in the website source, browser code, or GitHub repository. Each admin save creates a GitHub commit and triggers any repository-connected deployment.

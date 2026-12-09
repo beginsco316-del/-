@@ -144,8 +144,11 @@
           <li>이메일 _ begins009@gmail.com</li>
         </ul>
       </div>
-      <form class="contact-form" name="contact" method="POST" action="/" data-netlify="true">
-        <input type="hidden" name="form-name" value="contact">
+      <form class="contact-form" name="contact" method="POST" action="/api/contact">
+        <label class="contact-honeypot" aria-hidden="true" tabindex="-1">
+          <span>웹사이트</span>
+          <input name="website" autocomplete="off" tabindex="-1">
+        </label>
         <label>
           <span>이름</span>
           <input type="text" name="name" placeholder="이름을 입력해주세요" required>
