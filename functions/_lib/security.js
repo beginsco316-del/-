@@ -17,3 +17,4 @@ export const json = (value, status = 200) => Response.json(value, {
 });
 
 export const error = (message, status) => json({ message }, status);
+
