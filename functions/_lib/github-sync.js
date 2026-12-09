@@ -55,9 +55,9 @@ export async function saveContentToGitHub(env, content) {
   }
 
   for (const id of managedIds) {
-    const object = await env.PHOTOS.get(id);
-    if (!object) throw new Error("GitHub에 복사할 사진을 사진 저장소에서 찾지 못했습니다.");
-    const blob = await createBlob(env, repository, base64(new Uint8Array(await object.arrayBuffer())));
+    const bytes = await env.PHOTOS.get(id, { type: "arrayBuffer" });
+    if (!bytes) throw new Error("GitHub에 복사할 사진을 사진 저장소에서 찾지 못했습니다.");
+    const blob = await createBlob(env, repository, base64(new Uint8Array(bytes)));
     files.push({ path: `managed-photos/${id}`, mode: "100644", type: "blob", sha: blob });
   }
 

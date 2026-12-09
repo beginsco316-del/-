@@ -1,11 +1,11 @@
 # BEGIN.S DESIGN — Cloudflare Pages
 
-The site uses Cloudflare Pages Functions, D1, and R2. The contact form no longer submits to Netlify Forms.
+The site uses Cloudflare Pages Functions, D1, and the existing KV namespace for managed photos. The contact form no longer submits to Netlify Forms.
 
 ## Cloudflare setup
 
 1. In the Pages project, keep the build command `node build-photos.mjs` and output directory `public`.
-2. Create a D1 database and an R2 bucket, then add bindings named `DB` and `PHOTOS` to the Pages project for Production (and Preview if desired).
+2. Add the existing D1 database as binding `DB` and the existing KV namespace as binding `PHOTOS` to the Pages project for Production (and Preview if desired).
 3. Apply `schema.sql` to the D1 database.
 4. Add these Production variables/secrets in Pages → Settings → Variables and Secrets:
 
