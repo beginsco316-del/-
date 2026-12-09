@@ -9,3 +9,4 @@ export async function onRequestGet({ request, env }) {
   const entries = rows.results.slice(0, 25).map((row) => ({ ...row, emailSent: Boolean(row.emailSent) }));
   return json({ entries, hasMore: rows.results.length > 25 });
 }
+
