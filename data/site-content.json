@@ -219,26 +219,6 @@
       ]
     },
     {
-      "title": "GYM",
-      "image": "/project-assets/0L9A3106%20%EB%B3%B5%EC%82%AC.jpg",
-      "alt": "GYM interior project",
-      "featured": true,
-      "gallery": [
-        {
-          "image": "/project-assets/0L9A3186%20%EB%B3%B5%EC%82%AC.jpg",
-          "alt": "GYM interior project"
-        },
-        {
-          "image": "/project-assets/0L9A3133%20%EB%B3%B5%EC%82%AC.jpg",
-          "alt": "GYM interior project"
-        },
-        {
-          "image": "/project-assets/0L9A3141%20%EB%B3%B5%EC%82%AC.jpg",
-          "alt": "GYM interior project"
-        }
-      ]
-    },
-    {
       "title": "OFFICE",
       "image": "/managed-photos/6d1261d3-bb34-4303-a1a3-073c2c984e5a",
       "alt": "",
@@ -279,6 +259,26 @@
         {
           "image": "/project-assets/KakaoTalk_20250725_151858527_13.jpg",
           "alt": "OFFICE interior project"
+        }
+      ]
+    },
+    {
+      "title": "GYM",
+      "image": "/project-assets/0L9A3106%20%EB%B3%B5%EC%82%AC.jpg",
+      "alt": "GYM interior project",
+      "featured": true,
+      "gallery": [
+        {
+          "image": "/project-assets/0L9A3186%20%EB%B3%B5%EC%82%AC.jpg",
+          "alt": "GYM interior project"
+        },
+        {
+          "image": "/project-assets/0L9A3133%20%EB%B3%B5%EC%82%AC.jpg",
+          "alt": "GYM interior project"
+        },
+        {
+          "image": "/project-assets/0L9A3141%20%EB%B3%B5%EC%82%AC.jpg",
+          "alt": "GYM interior project"
         }
       ]
     },
