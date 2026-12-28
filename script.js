@@ -1,3 +1,4 @@
+const webpFiles = {"/project-assets/KakaoTalk_20260309_133247036_03.jpg":"/project-assets/cdc1ea1fefabeb65baa8.webp","/photo-01.png":"/project-assets/e4a741dce7ee2d1e2077.webp","/project-assets/0L9A3186 복사.jpg":"/project-assets/d9c22e4673fa415d9198.webp","/project-assets/KakaoTalk_20260415_140032639_04.jpg":"/project-assets/31d3ca13ff1d7072e098.webp","/project-assets/TGDC--146 복사.jpg":"/project-assets/b311a01431b04d54608a.webp","/project-assets/KakaoTalk_20250725_151858527_27.jpg":"/project-assets/4a7414df6c2303c23752.webp","/project-assets/KakaoTalk_20250725_151858527_26.jpg":"/project-assets/3a5d9329fd7a7a68a1cd.webp","/project-assets/0L9A3313.jpg":"/project-assets/7d0d79adfc616d4b0007.webp","/project-assets/0L9A3300.jpg":"/project-assets/18261324a35d8d473ab4.webp","/TGDC--54 복사.jpg":"/project-assets/694898e21e6b11530b10.webp","/TGDC--10 복사.jpg":"/project-assets/e45c0adf98519b3a88fc.webp","/TGDC--126 복사.jpg":"/project-assets/0d0e10815aeb7cbd3108.webp","/TGDC--143 복사.jpg":"/project-assets/d2a04523791ecdda4bfc.webp","/TGDC--146 복사.jpg":"/project-assets/b311a01431b04d54608a.webp","/TGDC--164 복사.jpg":"/project-assets/09f6a2ad21b7c97ffae0.webp","/TGDC--170 복사.jpg":"/project-assets/c4908289946f5be0059d.webp","/TGDC--178 복사.jpg":"/project-assets/ac4698cee6c9abfb11f9.webp","/TGDC--27 복사.jpg":"/project-assets/24da1de5c875b7066125.webp","/TGDC--58 복사.jpg":"/project-assets/92db01bce50f0076b32a.webp","/TGDC--76 복사.jpg":"/project-assets/d877d430980ac6c8edd3.webp","/TGDC--85 복사.jpg":"/project-assets/346e34b75191a2faf9eb.webp","/TGDC--200 복사.jpg":"/project-assets/23a762b57ef86d3f88e3.webp","/project-assets/KakaoTalk_20260425_113306328.jpg":"/project-assets/abdc3d89df43bfd4aa7f.webp","/project-assets/KakaoTalk_20260425_131005799_02.png":"/project-assets/7794b0532397d634d592.webp","/project-assets/KakaoTalk_20260415_140032639.jpg":"/project-assets/e3ce83d213e6652672ca.webp","/project-assets/KakaoTalk_20260415_140032639_09.jpg":"/project-assets/081924eddba63a7c8f56.webp","/project-assets/KakaoTalk_20250725_151858527_03.jpg":"/project-assets/c77aecd137edf1cb12ea.webp","/project-assets/KakaoTalk_20250725_151858527_01.jpg":"/project-assets/2fdbdc0a1ead7cd96712.webp","/project-assets/KakaoTalk_20250725_151858527_16.jpg":"/project-assets/334bd51255ff684e2730.webp","/project-assets/KakaoTalk_20250725_151858527_13.jpg":"/project-assets/5721b36a14a2d1865983.webp","/project-assets/0L9A3106 복사.jpg":"/project-assets/9e737178a86b1ea5e46c.webp","/project-assets/0L9A3283.jpg":"/project-assets/32b924f6e5c2d2965e64.webp","/project-assets/0L9A3251.jpg":"/project-assets/60310f2329ba067b5b6f.webp","/main-banner-site.jpg":"/project-assets/f730de04806433d44b2d.webp","/begins-logo.png":"/project-assets/47b20c50ddb3ef51c3ac.webp"};
 const header = document.querySelector(".site-header");
 const menuButton = document.querySelector(".menu-toggle");
 const mobileMenu = document.querySelector(".mobile-menu");
@@ -34,7 +35,15 @@ const normalizeAssetPath = (path) => {
 
 const createImage = ({ image, alt }) => {
   const img = document.createElement("img");
-  img.src = normalizeAssetPath(image);
+  const original = normalizeAssetPath(image);
+  img.loading = "lazy";
+  img.decoding = "async";
+  let optimized;
+  if (original && !/^(https?:|data:|\/\/)/.test(original) && !/[?#]/.test(original)) {
+    try { optimized = webpFiles[decodeURIComponent(new URL(original, location.href).pathname)]; } catch {}
+  }
+  if (optimized) img.addEventListener("error", () => { img.src = original; }, {once:true});
+  img.src = optimized || original;
   img.alt = alt || "BEGIN.S DESIGN project image";
   return img;
 };

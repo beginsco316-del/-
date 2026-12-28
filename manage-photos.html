@@ -210,7 +210,7 @@
     const pickerTypes = "image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.heif";
 
     async function preparePhoto(file) {
-      if (acceptedTypes.includes(file.type) && file.size > 0 && file.size <= maxUploadBytes) {
+      if (file.type === "image/webp" && file.size > 0 && file.size <= maxUploadBytes) {
         return file;
       }
       const bitmap = await createImageBitmap(file);
@@ -219,14 +219,17 @@
         const scale = Math.min(1, 2200 / Math.max(bitmap.width, bitmap.height));
         canvas.width = Math.max(1, Math.round(bitmap.width * scale));
         canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-        const context = canvas.getContext("2d", { alpha: false });
-        context.fillStyle = "#fff";
-        context.fillRect(0, 0, canvas.width, canvas.height);
+        const context = canvas.getContext("2d");
+
         context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        for (const quality of [0.88, 0.72, 0.55]) {
-          const image = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
-          if (image && image.size <= maxUploadBytes) return image;
+        for (const quality of [0.88, 0.82, 0.75]) {
+          const image = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", quality));
+          if (image?.type === "image/webp" && image.size <= maxUploadBytes) {
+            if (scale === 1 && acceptedTypes.includes(file.type) && file.size <= image.size) return file;
+            return image;
+          }
         }
+        if (acceptedTypes.includes(file.type) && file.size <= maxUploadBytes) return file;
         throw new Error("Photo exceeds upload limit");
       } finally {
         bitmap.close();
@@ -355,6 +358,7 @@
       const preview = document.createElement("div");
       preview.className = "editor-preview";
       const img = document.createElement("img");
+      img.loading = "lazy";
       img.src = normalizePath(item.image);
       img.alt = item.alt || item.title || "";
       preview.append(img);
@@ -409,6 +413,7 @@
         const row = document.createElement("div");
         row.className = "gallery-item";
         const thumb = document.createElement("img");
+        thumb.loading = "lazy";
         thumb.src = normalizePath(galleryItem.image);
         thumb.alt = galleryItem.alt || "";
         const input = document.createElement("input");
