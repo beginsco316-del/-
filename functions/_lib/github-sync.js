@@ -54,13 +54,22 @@ export async function saveContentToGitHub(env, content) {
     if (match) managedIds.add(match[1]);
   }
 
+  const manifest = await github(env, `/repos/${repository}/contents/data/photo-assets.json?ref=${parent.sha}`);
+  const assets = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(manifest.content), c => c.charCodeAt(0))));
   for (const id of managedIds) {
-    const bytes = await env.PHOTOS.get(id, { type: "arrayBuffer" });
-    if (!bytes) throw new Error("GitHub에 복사할 사진을 사진 저장소에서 찾지 못했습니다.");
-    const blob = await createBlob(env, repository, base64(new Uint8Array(bytes)));
-    files.push({ path: `managed-photos/${id}`, mode: "100644", type: "blob", sha: blob });
+    const key = "/managed-photos/" + id;
+    if (assets[key]) continue;
+    const bytes = await env.PHOTOS.get(id, {type:"arrayBuffer"});
+    if (!bytes) throw new Error("저장된 사진을 찾지 못했습니다.");
+    const data = new Uint8Array(bytes);
+    const ext = data[0] === 137 ? "png" : data[0] === 255 ? "jpg" : "webp";
+    const path = "project-assets/" + id + "." + ext;
+    const sha = await createBlob(env, repository, base64(data));
+    files.push({ path, mode:"100644",type:"blob",sha });
+    files.push({ path:key.slice(1),mode:"100644",type:"blob",sha });
+    assets[key] = "/" + path;
   }
-
+  files.push({path:"data/photo-assets.json",mode:"100644",type:"blob",content:JSON.stringify(assets,null,2)});
   const tree = await github(env, `/repos/${repository}/git/trees`, {
     method: "POST",
     body: JSON.stringify({ base_tree: parent.tree.sha, tree: files })
